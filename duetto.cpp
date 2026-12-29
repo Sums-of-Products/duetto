@@ -14,15 +14,9 @@
 #include "src/bg.hpp"
 #define BD_ID	1	
 
-vint getp(int i, DDAG dagp) { return dagp.P[i]; }
-
-double gets(int i, const vint& P, Scorer_ptr scop) {
-    return scop->sfam(i, P);
-}
-
-double score(DDAG dagp, Scorer_ptr scop, int n) {
+double score(const DDAG& dagp, const Scorer_ptr& scop, int n) {
     double S = 0;
-    for(int i = 0; i < n; i++) S += gets(i, getp(i, dagp), scop);
+    for(int i = 0; i < n; i++) S += scop->sfam(i, dagp.P[i]);
     return S;
 }
 
